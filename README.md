@@ -152,6 +152,107 @@ frontend/
 
 ## Database schema
 
+Entity-relationship diagram (rendered by GitHub from Mermaid). `PK` = primary key, `FK` = foreign key, `UK` = unique; every foreign key cascades on delete.
+
+```mermaid
+erDiagram
+    accounts ||--o{ users : "has"
+    accounts ||--o{ hosted_zones : "owns"
+    accounts ||--o{ notifications : "receives"
+    users ||--o{ sessions : "signs in with"
+    hosted_zones ||--o{ records : "contains"
+    hosted_zones ||--o{ hosted_zone_tags : "tagged with"
+    hosted_zones ||--o{ change_log : "audited by"
+
+    accounts {
+        string id PK "12-digit account ID"
+        string alias UK "account alias"
+        string name
+        datetime created_at
+    }
+    users {
+        int id PK
+        string account_id FK "UNIQUE with username"
+        string username
+        string password_hash "PBKDF2-SHA256"
+        string role
+        string email
+        datetime created_at
+    }
+    sessions {
+        string token PK "random, sent as httpOnly cookie"
+        int user_id FK
+        datetime created_at
+        datetime expires_at
+    }
+    notifications {
+        int id PK
+        string account_id FK
+        string source
+        string title
+        string resource
+        string status
+        bool read
+        datetime created_at
+    }
+    hosted_zones {
+        string id PK "Z + 20 chars"
+        string account_id FK
+        string name "normalized, no trailing dot"
+        string description
+        string type "public | private"
+        string tier "standard | advanced"
+        string vpc_region "private zones only"
+        string vpc_id "private zones only"
+        string query_logging_arn
+        string caller_reference
+        string created_by
+        datetime created_at
+        datetime updated_at
+    }
+    hosted_zone_tags {
+        int id PK
+        string zone_id FK "UNIQUE with key"
+        string key
+        string value
+    }
+    records {
+        string id PK "R + 15 chars"
+        string zone_id FK "INDEX zone_id, name, type"
+        string name "FQDN"
+        string type "A, AAAA, CNAME, MX, TXT, ..."
+        int ttl "NULL for alias records"
+        json values "list of record values"
+        bool alias
+        json alias_target "dns_name, hosted_zone_id, evaluate_target_health"
+        string routing_policy "simple, weighted, latency, ..."
+        string set_identifier "Record ID for non-simple routing"
+        int weight
+        string region
+        string failover "PRIMARY | SECONDARY"
+        string geolocation
+        string health_check_id
+        bool protected "record protection"
+        bool is_default "apex SOA / NS"
+        datetime created_at
+        datetime updated_at
+    }
+    change_log {
+        int id PK
+        string change_id "groups one change batch"
+        string zone_id FK
+        string action "CREATE | UPSERT | DELETE"
+        string record_name
+        string record_type
+        json details "values, TTL, before-image"
+        string performed_by
+        datetime created_at
+    }
+```
+
+<details>
+<summary>Plain-text version</summary>
+
 ```
 accounts (id PK [12-digit], alias UNIQUE, name, created_at)
    │1
@@ -175,6 +276,8 @@ accounts (id PK [12-digit], alias UNIQUE, name, created_at)
             └──< change_log (id PK, change_id, zone_id FK, action[CREATE|UPSERT|DELETE],
                              record_name, record_type, details JSON, performed_by, created_at)
 ```
+
+</details>
 
 Design notes:
 
