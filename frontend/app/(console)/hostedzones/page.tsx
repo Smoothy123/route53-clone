@@ -65,6 +65,7 @@ export default function HostedZonesPage() {
   const columnDefinitions: TableProps.ColumnDefinition<HostedZone>[] = [
     {
       id: "name",
+      width: 280,
       header: "Hosted zone name",
       sortingField: "name",
       cell: (z) => (
@@ -79,10 +80,10 @@ export default function HostedZonesPage() {
         </Link>
       ),
     },
-    { id: "tier", header: "Tier", sortingField: "tier", cell: (z) => capitalize(z.tier) },
-    { id: "type", header: "Type", sortingField: "type", cell: (z) => capitalize(z.type) },
-    { id: "created_by", header: "Created by", cell: (z) => z.created_by },
-    { id: "record_count", header: "Record count", sortingField: "record_count", cell: (z) => z.record_count },
+    { id: "tier", width: 130, header: "Tier", sortingField: "tier", cell: (z) => capitalize(z.tier) },
+    { id: "type", width: 130, header: "Type", sortingField: "type", cell: (z) => capitalize(z.type) },
+    { id: "created_by", width: 150, header: "Created by", cell: (z) => z.created_by },
+    { id: "record_count", width: 140, header: "Record count", sortingField: "record_count", cell: (z) => z.record_count },
     { id: "description", header: "Description", sortingField: "description", cell: (z) => z.description || "-" },
     { id: "id", header: "Hosted zone ID", cell: (z) => z.id },
   ];

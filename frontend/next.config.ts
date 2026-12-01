@@ -4,6 +4,7 @@ const BACKEND_URL = process.env.BACKEND_URL || "http://127.0.0.1:8000";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  output: "standalone",
   // The browser only ever talks to this origin; Next proxies /api/* to FastAPI. That keeps the
   // session cookie first-party and avoids CORS in every environment.
   async rewrites() {

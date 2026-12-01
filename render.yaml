@@ -1,0 +1,13 @@
+# Render Blueprint — one free Docker web service serving the UI and the API.
+# Deploy: Render dashboard → New → Blueprint → pick this repository.
+services:
+  - type: web
+    name: route53-clone
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /login
+    autoDeploy: true
+    envVars:
+      - key: SEED_DEMO_DATA
+        value: "true"

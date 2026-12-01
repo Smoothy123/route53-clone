@@ -64,7 +64,7 @@ body.awsui-dark-mode {
   background: var(--r53-header-bg);
   color: var(--r53-header-text);
   border-bottom: 1px solid var(--r53-header-border);
-  font-family: var(--font-noto), "Noto Sans", "Open Sans", Arial, sans-serif;
+  font-family: "Noto Sans", "Open Sans", Arial, sans-serif;
   font-size: 12px;
 }
 .r53-header-left,
@@ -427,7 +427,7 @@ body.awsui-dark-mode {
   background: var(--r53-footer-bg);
   border-top: 1px solid var(--r53-header-border);
   color: var(--r53-header-text);
-  font-family: var(--font-noto), "Noto Sans", Arial, sans-serif;
+  font-family: "Noto Sans", Arial, sans-serif;
   font-size: 11px;
 }
 .r53-footer-left,

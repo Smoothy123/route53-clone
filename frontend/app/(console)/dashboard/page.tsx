@@ -13,6 +13,7 @@ import Pagination from "@cloudscape-design/components/pagination";
 import SpaceBetween from "@cloudscape-design/components/space-between";
 import Table from "@cloudscape-design/components/table";
 import TextFilter from "@cloudscape-design/components/text-filter";
+import NextLink from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import ConsolePage, { InfoLink } from "@/components/ConsolePage";
@@ -65,16 +66,9 @@ export default function DashboardPage() {
               <SpaceBetween size="xs" alignItems="center">
                 <Box variant="h3" textAlign="center">DNS management</Box>
                 <Box textAlign="center">
-                  <a
-                    href="/hostedzones"
-                    className="r53-dashboard-number"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      router.push("/hostedzones");
-                    }}
-                  >
+                  <NextLink href="/hostedzones" className="r53-dashboard-number">
                     {summary ? summary.hosted_zones : "–"}
-                  </a>
+                  </NextLink>
                 </Box>
                 <Box textAlign="center">Hosted zones</Box>
               </SpaceBetween>

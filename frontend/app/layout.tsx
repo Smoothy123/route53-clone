@@ -1,10 +1,7 @@
 import "@cloudscape-design/global-styles/index.css";
 import "./globals.css";
 import type { Metadata } from "next";
-import { Noto_Sans } from "next/font/google";
 import Providers from "./providers";
-
-const noto = Noto_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-noto" });
 
 export const metadata: Metadata = {
   title: "Route 53 | Global",
@@ -13,7 +10,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={noto.variable}>
+    <html lang="en">
+      <head>
+        {/* Loaded at runtime (not via next/font) so builds never depend on fetching fonts. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+      </head>
       <body>
         <Providers>{children}</Providers>
       </body>

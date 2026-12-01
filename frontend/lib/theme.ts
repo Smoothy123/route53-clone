@@ -7,7 +7,7 @@ import { applyTheme, type Theme } from "@cloudscape-design/components/theming";
  */
 const theme: Theme = {
   tokens: {
-    fontFamilyBase: "var(--font-noto), 'Noto Sans', 'Open Sans', 'Helvetica Neue', Roboto, Arial, sans-serif",
+    fontFamilyBase: "'Noto Sans', 'Open Sans', 'Helvetica Neue', Roboto, Arial, sans-serif",
 
     borderRadiusButton: "6px",
     borderRadiusContainer: "8px",
