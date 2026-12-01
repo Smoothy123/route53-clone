@@ -10,7 +10,7 @@ import Pagination from "@cloudscape-design/components/pagination";
 import SpaceBetween from "@cloudscape-design/components/space-between";
 import SplitPanel from "@cloudscape-design/components/split-panel";
 import Table, { type TableProps } from "@cloudscape-design/components/table";
-import TextFilter, { type TextFilterProps } from "@cloudscape-design/components/text-filter";
+import PropertyFilter, { type PropertyFilterProps } from "@cloudscape-design/components/property-filter";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import ConsolePage, { InfoLink } from "@/components/ConsolePage";
@@ -24,6 +24,22 @@ import { useHotkeys } from "@/lib/hotkeys";
 import { useStoredState } from "@/lib/preferences";
 import type { HostedZone } from "@/lib/types";
 import { useServerTable } from "@/lib/useServerTable";
+import { EMPTY_QUERY, tokensToParams } from "@/lib/propertyFilter";
+import { SPLIT_PANEL_I18N } from "@/components/splitPanel";
+
+const FILTER_PROPERTIES: PropertyFilterProps.FilteringProperty[] = [
+  { key: "name", propertyLabel: "Hosted zone name", groupValuesLabel: "Hosted zone name values", operators: [":"] },
+  { key: "type", propertyLabel: "Type", groupValuesLabel: "Type values", operators: ["="] },
+  { key: "tier", propertyLabel: "Tier", groupValuesLabel: "Tier values", operators: ["="] },
+  { key: "description", propertyLabel: "Description", groupValuesLabel: "Description values", operators: [":"] },
+  { key: "id", propertyLabel: "Hosted zone ID", groupValuesLabel: "Hosted zone ID values", operators: [":"] },
+];
+const FILTER_OPTIONS: PropertyFilterProps.FilteringOption[] = [
+  { propertyKey: "type", value: "public", label: "Public" },
+  { propertyKey: "type", value: "private", label: "Private" },
+  { propertyKey: "tier", value: "standard", label: "Standard" },
+  { propertyKey: "tier", value: "advanced", label: "Advanced" },
+];
 
 const COLUMNS = [
   { id: "name", label: "Hosted zone name", alwaysVisible: true },
@@ -38,7 +54,8 @@ const COLUMNS = [
 export default function HostedZonesPage() {
   const router = useRouter();
   const flash = useFlash();
-  const filterRef = useRef<TextFilterProps.Ref>(null);
+  const filterRef = useRef<PropertyFilterProps.Ref>(null);
+  const [query, setQuery] = useState<PropertyFilterProps.Query>(EMPTY_QUERY);
   const [prefs, setPrefs] = useStoredState<TablePrefs>("r53.prefs.zones", defaultPrefs(COLUMNS, 50));
   const [selected, setSelected] = useState<HostedZone[]>([]);
   const [splitOpen, setSplitOpen] = useState(true);
@@ -46,7 +63,13 @@ export default function HostedZonesPage() {
   const [upgrading, setUpgrading] = useState(false);
   const [busy, setBusy] = useState(false);
 
-  const table = useServerTable<HostedZone>((q) => api.listZones(q), { pageSize: prefs.pageSize, defaultSort: "name" });
+  const filters = tokensToParams(query, { textKeys: ["name", "description", "id"], singleKeys: { type: "type", tier: "tier" } });
+  const table = useServerTable<HostedZone>((q) => api.listZones({ ...q, search: filters.search, ...filters.singles }), {
+    pageSize: prefs.pageSize,
+    defaultSort: "name",
+    filterKey: JSON.stringify(query),
+  });
+  const filtering = query.tokens.length > 0;
 
   const single = selected.length === 1 ? selected[0] : null;
   const refresh = () => {
@@ -82,10 +105,10 @@ export default function HostedZonesPage() {
     },
     { id: "tier", width: 130, header: "Tier", sortingField: "tier", cell: (z) => capitalize(z.tier) },
     { id: "type", width: 130, header: "Type", sortingField: "type", cell: (z) => capitalize(z.type) },
-    { id: "created_by", width: 150, header: "Created by", cell: (z) => z.created_by },
+    { id: "created_by", width: 150, header: "Created by", sortingField: "created_by", cell: (z) => z.created_by },
     { id: "record_count", width: 140, header: "Record count", sortingField: "record_count", cell: (z) => z.record_count },
     { id: "description", header: "Description", sortingField: "description", cell: (z) => z.description || "-" },
-    { id: "id", header: "Hosted zone ID", cell: (z) => z.id },
+    { id: "id", header: "Hosted zone ID", sortingField: "name", cell: (z) => z.id },
   ];
 
   const upgrade = async () => {
@@ -106,10 +129,9 @@ export default function HostedZonesPage() {
 
   const splitPanel = (
     <SplitPanel
-      header={single ? "Hosted zone details" : `${selected.length} hosted zone${selected.length === 1 ? "" : "s"} selected`}
-      hidePreferencesButton
+      header={single ? "Hosted zone details" : `${selected.length} hosted zone selected`}
       closeBehavior="collapse"
-      i18nStrings={{ preferencesTitle: "Preferences", closeButtonAriaLabel: "Close panel", openButtonAriaLabel: "Open panel", resizeHandleAriaLabel: "Resize panel" }}
+      i18nStrings={SPLIT_PANEL_I18N}
     >
       {single ? (
         <ZoneDetailsPanel zone={single} />
@@ -188,23 +210,27 @@ export default function HostedZonesPage() {
           </Header>
         }
         filter={
-          <TextFilter
+          <PropertyFilter
             ref={filterRef}
-            filteringText={table.filteringText}
+            query={query}
+            onChange={({ detail }) => setQuery(detail)}
+            filteringProperties={FILTER_PROPERTIES}
+            filteringOptions={FILTER_OPTIONS}
             filteringPlaceholder="Filter records by property or value"
             filteringAriaLabel="Filter hosted zones"
-            countText={table.filteringText ? `${table.total} match${table.total === 1 ? "" : "es"}` : undefined}
-            onChange={(e) => table.setFilteringText(e.detail.filteringText)}
+            countText={filtering ? `${table.total} match${table.total === 1 ? "" : "es"}` : undefined}
+            hideOperations
+            expandToViewport
           />
         }
         pagination={<Pagination currentPageIndex={table.page} pagesCount={table.pagesCount} onChange={(e) => table.setPage(e.detail.currentPageIndex)} />}
         preferences={<TablePreferences prefs={prefs} onChange={setPrefs} columns={COLUMNS} />}
         empty={
-          table.filteringText ? (
+          filtering ? (
             <Box textAlign="center" color="inherit">
               <SpaceBetween size="m">
                 <b>No matches</b>
-                <Button onClick={() => table.setFilteringText("")}>Clear filter</Button>
+                <Button onClick={() => setQuery(EMPTY_QUERY)}>Clear filter</Button>
               </SpaceBetween>
             </Box>
           ) : (

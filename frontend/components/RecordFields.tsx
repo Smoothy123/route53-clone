@@ -227,11 +227,11 @@ export default function RecordFields({
           <>
             <Box>
               <Box variant="awsui-key-label">Record name</Box>
-              <div>{draft.name ? `${draft.name}.${zoneName}` : zoneName}</div>
+              <Box padding={{ top: "xxxs" }}>{draft.name ? `${draft.name}.${zoneName}` : zoneName}</Box>
             </Box>
             <Box>
               <Box variant="awsui-key-label">Record type</Box>
-              <div>{typeLabel(draft.type)}</div>
+              <Box padding={{ top: "xxxs" }}>{typeLabel(draft.type)}</Box>
             </Box>
           </>
         ) : (

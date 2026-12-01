@@ -1,6 +1,5 @@
 "use client";
 
-import Badge from "@cloudscape-design/components/badge";
 import Box from "@cloudscape-design/components/box";
 import Button from "@cloudscape-design/components/button";
 import ButtonDropdown from "@cloudscape-design/components/button-dropdown";
@@ -259,22 +258,13 @@ export default function HostedZonePage() {
               >
                 Configure query logging
               </Button>
-              <ButtonDropdown
-                items={[
-                  { id: "bind", text: "Export as BIND zone file" },
-                  { id: "json", text: "Export as JSON" },
-                ]}
-                onItemClick={(e) => exportZone(e.detail.id as "bind" | "json")}
-              >
-                Export
-              </ButtonDropdown>
             </SpaceBetween>
           }
         >
           <SpaceBetween direction="horizontal" size="xs" alignItems="center">
             <span>{zone.name}</span>
-            <Badge color="grey">{capitalize(zone.tier)}</Badge>
-            <Badge color="grey">{capitalize(zone.type)}</Badge>
+            <span className="r53-badge">{capitalize(zone.tier)}</span>
+            <span className="r53-badge">{capitalize(zone.type)}</span>
             <span className="r53-inline-info"><InfoLink title="Hosted zone details" /></span>
           </SpaceBetween>
         </Header>
@@ -283,7 +273,20 @@ export default function HostedZonePage() {
           <ExpandableSection
             headerText="Hosted zone details"
             variant="footer"
-            headerActions={<Button onClick={() => router.push(`/hostedzones/${zone.id}/edit`)}>Edit hosted zone</Button>}
+            headerActions={
+              <SpaceBetween direction="horizontal" size="xs">
+                <ButtonDropdown
+                  items={[
+                    { id: "bind", text: "Export as BIND zone file" },
+                    { id: "json", text: "Export as JSON" },
+                  ]}
+                  onItemClick={(e) => exportZone(e.detail.id as "bind" | "json")}
+                >
+                  Export
+                </ButtonDropdown>
+                <Button onClick={() => router.push(`/hostedzones/${zone.id}/edit`)}>Edit hosted zone</Button>
+              </SpaceBetween>
+            }
           >
             <ZoneDetailsGrid zone={zone} />
           </ExpandableSection>

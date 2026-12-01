@@ -62,7 +62,7 @@ export default function ConsolePage({
   const flash = useFlash();
   const [navOpen, setNavOpen] = useState(navigationOpenDefault);
   const [toolsOpen, setToolsOpen] = useState(false);
-  const [splitSize, setSplitSize] = useState(330);
+  const [splitSize, setSplitSize] = useState(310);
   const [splitPosition, setSplitPosition] = useState<"side" | "bottom">("side");
   const [help, setHelp] = useState<React.ReactNode>(
     <HelpPanel header={<h2>Route 53</h2>}>

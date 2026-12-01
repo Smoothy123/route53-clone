@@ -19,6 +19,12 @@ SORT_KEYS = {
     "type": lambda r: (r.type, svc.record_sort_key(r)),
     "ttl": lambda r: (r.ttl if r.ttl is not None else -1, svc.record_sort_key(r)),
     "routing_policy": lambda r: (r.routing_policy, svc.record_sort_key(r)),
+    "differentiator": lambda r: (str(r.weight if r.weight is not None else r.region or r.failover or r.geolocation or ""), svc.record_sort_key(r)),
+    "alias": lambda r: (r.alias, svc.record_sort_key(r)),
+    "health_check_id": lambda r: (r.health_check_id or "", svc.record_sort_key(r)),
+    "evaluate": lambda r: (bool(r.alias_target and r.alias_target.get("evaluate_target_health")), svc.record_sort_key(r)),
+    "set_identifier": lambda r: (r.set_identifier or "", svc.record_sort_key(r)),
+    "protected": lambda r: (r.protected, svc.record_sort_key(r)),
     "value": lambda r: ((r.values[0] if r.values else (r.alias_target or {}).get("dns_name", "")), svc.record_sort_key(r)),
 }
 
@@ -33,7 +39,7 @@ def _matches(r: models.Record, needle: str) -> bool:
 @router.get("/records", response_model=schemas.Page[schemas.RecordOut])
 def list_records(
     zone_id: str,
-    search: str = Query("", description="Case-insensitive match on name, type, value, routing policy, set identifier"),
+    search: list[str] = Query(default=[], description="Case-insensitive match on name, type, value, routing policy, set identifier; repeat to AND terms"),
     type: list[str] = Query(default=[], description="Filter by one or more record types"),
     routing_policy: list[str] = Query(default=[]),
     alias: Literal["yes", "no"] | None = None,
@@ -53,9 +59,9 @@ def list_records(
     if alias:
         stmt = stmt.where(models.Record.alias.is_(alias == "yes"))
     rows = list(db.scalars(stmt))
-    needle = search.strip().lower()
-    if needle:
-        rows = [r for r in rows if _matches(r, needle)]
+    for needle in (t.strip().lower() for t in search):
+        if needle:
+            rows = [r for r in rows if _matches(r, needle)]
     # DNS-order sorting needs label reversal, which is simplest in Python. Zones hold at most a few
     # thousand records (Route 53's default quota is 10,000) so this stays cheap.
     rows.sort(key=SORT_KEYS.get(sort_by, svc.record_sort_key), reverse=sort_dir == "desc")

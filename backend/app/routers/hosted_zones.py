@@ -19,6 +19,7 @@ SORTABLE = {
     "tier": models.HostedZone.tier,
     "description": models.HostedZone.description,
     "created_at": models.HostedZone.created_at,
+    "created_by": models.HostedZone.created_by,
 }
 
 
@@ -31,7 +32,7 @@ def get_zone(zone_id: str, user: models.User, db: Session) -> models.HostedZone:
 
 @router.get("", response_model=schemas.Page[schemas.HostedZoneOut])
 def list_zones(
-    search: str = Query("", description="Case-insensitive match on name, ID or description"),
+    search: list[str] = Query(default=[], description="Case-insensitive match on name, ID or description; repeat to AND terms"),
     type: Literal["public", "private"] | None = None,
     tier: Literal["standard", "advanced"] | None = None,
     sort_by: str = "name",
@@ -49,8 +50,10 @@ def list_zones(
         .outerjoin(record_count, record_count.c.zone_id == models.HostedZone.id)
         .where(models.HostedZone.account_id == user.account_id)
     )
-    if search.strip():
-        like = f"%{search.strip().lower()}%"
+    for term in (t.strip().lower() for t in search):
+        if not term:
+            continue
+        like = f"%{term}%"
         stmt = stmt.where(
             or_(
                 func.lower(models.HostedZone.name).like(like),

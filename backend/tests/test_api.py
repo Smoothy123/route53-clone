@@ -156,3 +156,18 @@ blog IN CNAME www
 
     bad = client.post(f"/api/hostedzones/{zid}/zonefile/preview", json={"zone_file": "www IN A not-an-ip"}).json()
     assert bad["errors"]
+
+
+def test_multi_term_search_and_sorting(client, zone):
+    zid = zone["id"]
+    client.post(f"/api/hostedzones/{zid}/records", json={"records": [
+        {"name": "alpha", "type": "A", "values": ["10.0.0.1"]},
+        {"name": "alpha-mail", "type": "MX", "values": ["10 mx.test-zone.com"]},
+        {"name": "beta", "type": "A", "values": ["10.0.0.2"]},
+    ]})
+    r = client.get(f"/api/hostedzones/{zid}/records", params=[("search", "alpha"), ("search", "10.0.0")]).json()
+    assert [x["name"] for x in r["items"]] == ["alpha.test-zone.com"]
+    for key in ["alias", "differentiator", "health_check_id", "evaluate", "set_identifier", "protected", "ttl", "value"]:
+        assert client.get(f"/api/hostedzones/{zid}/records", params={"sort_by": key, "sort_dir": "desc"}).status_code == 200
+    z = client.get("/api/hostedzones", params=[("search", "test"), ("search", "zone"), ("sort_by", "created_by")]).json()
+    assert z["total"] == 1

@@ -135,7 +135,7 @@ export default function CreateRecordPage() {
               header={
                 <Header
                   variant="h2"
-                  actions={<Link onFollow={() => flash.push({ type: "info", content: "The record creation wizard is coming soon. Quick create supports every record type and routing policy." })}>Switch to wizard</Link>}
+                  actions={<Link variant="primary" onFollow={() => flash.push({ type: "info", content: "The record creation wizard is coming soon. Quick create supports every record type and routing policy." })}>Switch to wizard</Link>}
                 >
                   Quick create record
                 </Header>

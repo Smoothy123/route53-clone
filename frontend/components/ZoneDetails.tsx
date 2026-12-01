@@ -24,12 +24,11 @@ export function ZoneDetailsPanel({ zone }: { zone: HostedZone }) {
       columns={1}
       items={[
         { label: "Hosted zone name", value: zone.name },
-        { label: "Hosted zone ID", value: <CopyToClipboard variant="inline" textToCopy={zone.id} copySuccessText="Hosted zone ID copied" copyErrorText="Failed to copy" /> },
+        { label: "Hosted zone ID", value: zone.id },
         { label: "Description", value: zone.description || "-" },
-        { label: "Query log", value: zone.query_logging_arn || "-" },
+        { label: "Query log", value: <div style={{ marginBottom: 32 }}>{zone.query_logging_arn || "-"}</div> },
         { label: "Type", value: `${capitalize(zone.type)} hosted zone` },
         ...(zone.type === "private" ? [{ label: "VPC", value: `${zone.vpc_id} (${zone.vpc_region})` }] : []),
-        { label: "Tier", value: capitalize(zone.tier) },
         { label: "Record count", value: zone.record_count },
         { label: "Name servers", value: <NameServers zone={zone} /> },
       ]}

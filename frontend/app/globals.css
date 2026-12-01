@@ -530,14 +530,14 @@ body.awsui-dark-mode {
   gap: 12px;
 }
 .r53-filter-text {
-  flex: 1 1 360px;
+  flex: 1 1 320px;
   max-width: 720px;
 }
 .r53-filter-select {
-  width: 160px;
+  width: 130px;
 }
 .r53-filter-select.narrow {
-  width: 110px;
+  width: 96px;
 }
 .r53-pre-nowrap {
   white-space: pre;
@@ -549,4 +549,131 @@ body.awsui-dark-mode {
 .r53-inline-info {
   font-size: 12px;
   font-weight: 400;
+}
+
+/* ------------------------------------------------------------------ screenshot parity tweaks */
+/* Breadcrumbs: the console separates items with "/" rather than chevrons. */
+[class*="awsui_breadcrumb-group-list"] [class*="awsui_name-angle-right"] svg {
+  display: none;
+}
+[class*="awsui_breadcrumb-group-list"] [class*="awsui_name-angle-right"]::before {
+  content: "/";
+  display: inline-block;
+  width: 16px;
+  text-align: center;
+  color: var(--r53-header-muted);
+  font-size: 14px;
+  line-height: 16px;
+}
+
+/* Expandable sections (side nav groups, "Hosted zone details", "Record 1") use a thin chevron. */
+[class*="awsui_expand-button"] [class*="awsui_icon-position"] svg,
+[class*="awsui_header-button"] [class*="awsui_icon-position"] svg {
+  display: none;
+}
+[class*="awsui_expand-button"] [class*="awsui_icon-position"]::before,
+[class*="awsui_header-button"] [class*="awsui_icon-position"]::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+
+/* Light-grey pill badges next to the hosted zone name ("Standard", "Public"). */
+.r53-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: #ebebf0;
+  color: #424650;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  vertical-align: middle;
+}
+:root[data-theme="dark"] .r53-badge {
+  background: #333843;
+  color: #dedee3;
+}
+
+/* "More resources" rows separated by thin dividers. */
+.r53-resource-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.r53-resource-list li {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--r53-header-border);
+}
+.r53-resource-list li:last-child {
+  border-bottom: none;
+}
+
+/* Notification dropdown footer toggle */
+.r53-notif-footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px 4px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.r53-switch {
+  position: relative;
+  width: 24px;
+  height: 14px;
+  border-radius: 7px;
+  border: none;
+  padding: 0;
+  background: #656871;
+  cursor: pointer;
+}
+.r53-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.15s;
+}
+.r53-switch.on {
+  background: var(--r53-accent);
+}
+.r53-switch.on::after {
+  left: 12px;
+}
+.r53-notif-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Dropdown triggers (Select, Multiselect, ButtonDropdown) and expand toggles use thin chevrons in the
+   console instead of Cloudscape's filled caret. The icons carry no name class, so match the caret's path.
+   The console header keeps its filled carets. */
+span:has(> svg > path[d="m8 11 4-6H4l4 6Z"]) > svg {
+  display: none;
+}
+span:has(> svg > path[d="m8 11 4-6H4l4 6Z"])::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  vertical-align: top;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+}
+.r53-header span:has(> svg > path[d="m8 11 4-6H4l4 6Z"]) > svg {
+  display: inline;
+}
+.r53-header span:has(> svg > path[d="m8 11 4-6H4l4 6Z"])::before {
+  content: none;
 }

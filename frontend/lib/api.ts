@@ -71,7 +71,7 @@ async function request<T>(method: string, path: string, body?: unknown, query?: 
 }
 
 export interface ListParams {
-  search?: string;
+  search?: string | string[];
   page?: number;
   page_size?: number;
   sort_by?: string;

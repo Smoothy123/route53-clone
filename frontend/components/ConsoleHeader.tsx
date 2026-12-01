@@ -46,6 +46,7 @@ export default function ConsoleHeader({ onShowShortcuts }: { onShowShortcuts: ()
   const [activeHit, setActiveHit] = useState(0);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [notifTab, setNotifTab] = useState<"recent" | "user" | "aws">("recent");
+  const [sensitive, setSensitive] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
 
   const close = useCallback(() => setPanel(null), []);
@@ -195,12 +196,12 @@ export default function ConsoleHeader({ onShowShortcuts }: { onShowShortcuts: ()
             </div>
             <div className="r53-notif-tabs">
               {([
-                ["recent", `Most recent`, notifications.length],
-                ["user", "User configured", null],
-                ["aws", "AWS managed", notifications.length],
-              ] as const).map(([key, label, count]) => (
+                ["recent", "Most recent", notifications.length, null],
+                ["user", "User configured", null, "user-profile"],
+                ["aws", "AWS managed", notifications.length, "group"],
+              ] as const).map(([key, label, count, icon]) => (
                 <button key={key} className={notifTab === key ? "active" : ""} onClick={() => setNotifTab(key)}>
-                  {label} {count !== null && <span className="r53-count-pill">{count}</span>}
+                  {icon && <Icon name={icon} size="small" />} {label} {count !== null && <span className="r53-count-pill">{count}</span>}
                 </button>
               ))}
             </div>
@@ -211,13 +212,23 @@ export default function ConsoleHeader({ onShowShortcuts }: { onShowShortcuts: ()
                   <span className={`r53-dot ${n.read ? "read" : ""}`} />
                   <div>
                     <div className="r53-notif-meta">
-                      <span className="r53-notif-source">{n.source}</span>
+                      <span className="r53-notif-source"><Icon name="announcement" size="small" /> {n.source}</span>
                       <span>{relativeTime(n.created_at)}</span>
                     </div>
                     <div className="r53-notif-title">{n.title}</div>
                   </div>
                 </div>
               ))}
+            </div>
+            <div className="r53-notif-footer">
+              <button
+                className={`r53-switch ${sensitive ? "on" : ""}`}
+                role="switch"
+                aria-checked={sensitive}
+                aria-label="Include sensitive events"
+                onClick={() => setSensitive((v) => !v)}
+              />
+              Include sensitive events <Icon name="status-info" size="small" />
             </div>
           </HeaderPopover>
         </div>

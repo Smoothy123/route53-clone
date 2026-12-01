@@ -7,6 +7,7 @@ import Container from "@cloudscape-design/components/container";
 import ContentLayout from "@cloudscape-design/components/content-layout";
 import FormField from "@cloudscape-design/components/form-field";
 import Header from "@cloudscape-design/components/header";
+import Icon from "@cloudscape-design/components/icon";
 import Input from "@cloudscape-design/components/input";
 import Link from "@cloudscape-design/components/link";
 import Pagination from "@cloudscape-design/components/pagination";
@@ -62,7 +63,7 @@ export default function DashboardPage() {
       <ContentLayout header={<Header variant="h1" info={<InfoLink title="Route 53 Dashboard" />}>Route 53 Dashboard</Header>}>
         <SpaceBetween size="l">
           <Container>
-            <ColumnLayout columns={4} variant="text-grid" minColumnWidth={180}>
+            <ColumnLayout columns={4} minColumnWidth={180}>
               <SpaceBetween size="xs" alignItems="center">
                 <Box variant="h3" textAlign="center">DNS management</Box>
                 <Box textAlign="center">
@@ -93,7 +94,7 @@ export default function DashboardPage() {
           <Container header={<Header variant="h2">Register domain</Header>}>
             <SpaceBetween size="s">
               <Box>
-                Find and register an available domain, or <Link onFollow={() => router.push("/domains")}>transfer your existing domains</Link> to Route 53.
+                Find and register an available domain, or <Link variant="primary" onFollow={() => router.push("/domains")}>transfer your existing domains</Link> to Route 53.
               </Box>
               <FormField
                 stretch
@@ -130,21 +131,21 @@ export default function DashboardPage() {
             empty={<Box textAlign="center" color="inherit">No notifications to display</Box>}
           />
 
-          <Container header={<Header variant="h2">More resources <Box variant="span" color="text-body-secondary">↗</Box></Header>}>
-            <SpaceBetween size="xs">
+          <Container header={<Header variant="h2">More resources <Icon name="external" /></Header>}>
+            <ul className="r53-resource-list">
               {RESOURCES.map(([label, href]) => (
-                <Box key={label} padding={{ vertical: "xxs" }}>
-                  <Link href={href} external={href.startsWith("http")} target="_blank">
+                <li key={label}>
+                  <Link variant="primary" href={href} target="_blank">
                     {label}
                   </Link>
-                </Box>
+                </li>
               ))}
-            </SpaceBetween>
+            </ul>
           </Container>
 
           <Container header={<Header variant="h2">Service health</Header>}>
             To view the current status of Route 53, see the{" "}
-            <Link external href="https://health.aws.amazon.com/health/status">AWS Service Health Dashboard</Link>.
+            <Link variant="primary" external href="https://health.aws.amazon.com/health/status">AWS Service Health Dashboard</Link>.
           </Container>
         </SpaceBetween>
       </ContentLayout>

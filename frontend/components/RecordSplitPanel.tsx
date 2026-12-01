@@ -16,7 +16,7 @@ import { differentiator, draftFromRecord, draftToInput, type RecordDraft, record
 import type { DnsRecord, HostedZone } from "@/lib/types";
 import RecordFields from "./RecordFields";
 
-const I18N = { preferencesTitle: "Preferences", closeButtonAriaLabel: "Close panel", openButtonAriaLabel: "Open panel", resizeHandleAriaLabel: "Resize panel" };
+import { SPLIT_PANEL_I18N as I18N } from "./splitPanel";
 
 export default function RecordSplitPanel({
   zone,
@@ -46,7 +46,7 @@ export default function RecordSplitPanel({
 
   if (!record) {
     return (
-      <SplitPanel header={`${selected.length} record${selected.length === 1 ? "" : "s"} selected`} hidePreferencesButton closeBehavior="collapse" i18nStrings={I18N}>
+      <SplitPanel header={`${selected.length} record${selected.length === 1 ? "" : "s"} selected`} closeBehavior="collapse" i18nStrings={I18N}>
         <Box>{selected.length ? "Select a single record to see its details" : "Select a record to see its details"}</Box>
       </SplitPanel>
     );
@@ -81,7 +81,7 @@ export default function RecordSplitPanel({
       }
     };
     return (
-      <SplitPanel header="Edit record" hidePreferencesButton closeBehavior="collapse" i18nStrings={I18N}>
+      <SplitPanel header="Edit record" closeBehavior="collapse" i18nStrings={I18N}>
         <SpaceBetween size="m">
           {record.protected && <Alert type="warning">This record is protected. Remove record protection before you edit it.</Alert>}
           {error && <Alert type="error">{error}</Alert>}
@@ -98,7 +98,7 @@ export default function RecordSplitPanel({
   }
 
   return (
-    <SplitPanel header="Record details" hidePreferencesButton closeBehavior="collapse" i18nStrings={I18N}>
+    <SplitPanel header="Record details" closeBehavior="collapse" i18nStrings={I18N}>
       <SpaceBetween size="l">
         <SpaceBetween size="xs">
           <Button onClick={() => setEditing(true)} disabled={record.protected} disabledReason="Remove record protection to edit this record.">Edit record</Button>

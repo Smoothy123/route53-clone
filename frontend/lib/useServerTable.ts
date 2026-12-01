@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Page } from "./types";
 
 export interface ServerTableQuery {
-  search: string;
   page: number;
   page_size: number;
   sort_by?: string;
@@ -12,15 +11,14 @@ export interface ServerTableQuery {
 }
 
 /**
- * State + fetching for a Cloudscape table backed by a paginated API
- * (server-side search, sorting and pagination). Search input is debounced.
+ * State + fetching for a Cloudscape table backed by a paginated API (server-side filtering, sorting
+ * and pagination). Filters live in the caller; pass a `filterKey` that changes whenever they change so
+ * the table returns to page 1, and `deps` for anything else that should trigger a refetch.
  */
 export function useServerTable<T>(
   fetcher: (q: ServerTableQuery) => Promise<Page<T>>,
-  { pageSize, defaultSort, deps = [] }: { pageSize: number; defaultSort?: string; deps?: unknown[] },
+  { pageSize, defaultSort, filterKey = "", deps = [] }: { pageSize: number; defaultSort?: string; filterKey?: string; deps?: unknown[] },
 ) {
-  const [filteringText, setFilteringText] = useState("");
-  const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
   const [sortBy, setSortBy] = useState<string | undefined>(defaultSort);
   const [sortDesc, setSortDesc] = useState(false);
@@ -32,22 +30,14 @@ export function useServerTable<T>(
   fetcherRef.current = fetcher;
 
   useEffect(() => {
-    const t = setTimeout(() => {
-      setSearch(filteringText);
-      setPage(1);
-    }, 250);
-    return () => clearTimeout(t);
-  }, [filteringText]);
-
-  useEffect(() => {
     setPage(1);
-  }, [pageSize]);
+  }, [pageSize, filterKey]);
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
     fetcherRef
-      .current({ search, page, page_size: pageSize, sort_by: sortBy, sort_dir: sortDesc ? "desc" : "asc" })
+      .current({ page, page_size: pageSize, sort_by: sortBy, sort_dir: sortDesc ? "desc" : "asc" })
       .then((res) => {
         if (cancelled) return;
         setData(res);
@@ -61,7 +51,7 @@ export function useServerTable<T>(
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search, page, pageSize, sortBy, sortDesc, tick, ...deps]);
+  }, [page, pageSize, sortBy, sortDesc, tick, filterKey, ...deps]);
 
   const refresh = useCallback(() => setTick((t) => t + 1), []);
   const pagesCount = data ? Math.max(1, Math.ceil(data.total / pageSize)) : 1;
@@ -72,8 +62,6 @@ export function useServerTable<T>(
     loading,
     error,
     refresh,
-    filteringText,
-    setFilteringText,
     page,
     setPage,
     pagesCount,
