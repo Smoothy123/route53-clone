@@ -10,6 +10,36 @@ A working clone of the **Amazon Route 53 console**. It covers hosted zones and D
 
 ---
 
+## Screenshots
+
+[![Hosted zone records with the record details split panel](docs/screenshots/06-hosted-zone-records.png)](docs/screenshots/06-hosted-zone-records.png)
+<sub><b>Hosted zone records, filters and the record details split panel</b></sub>
+
+<table>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/02-dashboard.png"><img src="docs/screenshots/02-dashboard.png" alt="Dashboard"></a><br><sub><b>Dashboard</b></sub></td>
+<td width="50%" valign="top"><a href="docs/screenshots/03-hosted-zones.png"><img src="docs/screenshots/03-hosted-zones.png" alt="Hosted zones list with the details split panel"></a><br><sub><b>Hosted zones list with the details split panel</b></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/05-create-hosted-zone.png"><img src="docs/screenshots/05-create-hosted-zone.png" alt="Create hosted zone"></a><br><sub><b>Create hosted zone</b></sub></td>
+<td width="50%" valign="top"><a href="docs/screenshots/08-create-record.png"><img src="docs/screenshots/08-create-record.png" alt="Quick create record"></a><br><sub><b>Quick create record</b></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/07-edit-record.png"><img src="docs/screenshots/07-edit-record.png" alt="Inline record editing in the split panel"></a><br><sub><b>Inline record editing in the split panel</b></sub></td>
+<td width="50%" valign="top"><a href="docs/screenshots/09-import-zone-file.png"><img src="docs/screenshots/09-import-zone-file.png" alt="BIND zone-file import with live preview"></a><br><sub><b>BIND zone-file import with live preview</b></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/04-delete-hosted-zone.png"><img src="docs/screenshots/04-delete-hosted-zone.png" alt="Delete hosted zone confirmation"></a><br><sub><b>Delete hosted zone confirmation</b></sub></td>
+<td width="50%" valign="top"><a href="docs/screenshots/10-notifications.png"><img src="docs/screenshots/10-notifications.png" alt="Notifications dropdown"></a><br><sub><b>Notifications dropdown</b></sub></td>
+</tr>
+<tr>
+<td width="50%" valign="top"><a href="docs/screenshots/11-dark-mode.png"><img src="docs/screenshots/11-dark-mode.png" alt="Dark mode"></a><br><sub><b>Dark mode</b></sub></td>
+<td width="50%" valign="top"><a href="docs/screenshots/01-login.png"><img src="docs/screenshots/01-login.png" alt="Mocked IAM sign-in"></a><br><sub><b>Mocked IAM sign-in</b></sub></td>
+</tr>
+</table>
+
+---
+
 ## Features
 
 | Area | What works |
