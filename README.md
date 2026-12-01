@@ -6,7 +6,7 @@ A working clone of the **Amazon Route 53 console**. It covers hosted zones and D
 
 **Demo login:** account `demo`, IAM user `admin`, password `route53demo` (pre-filled on the sign-in page).
 
-**Live demo:** _link added after the first deploy_ · [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Smoothy123/route53-clone)
+**Live demo:** https://route53-clone-8mo9.onrender.com (free tier: the first load after idle can take ~1 minute while it wakes up) · [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Smoothy123/route53-clone)
 
 ---
 
