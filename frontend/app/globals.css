@@ -677,3 +677,16 @@ span:has(> svg > path[d="m8 11 4-6H4l4 6Z"])::before {
 .r53-header span:has(> svg > path[d="m8 11 4-6H4l4 6Z"])::before {
   content: none;
 }
+
+/* Split panel titles ("0 hosted zone selected", "Record details") are a compact single line in the
+   console; Cloudscape's default 20px heading wraps in a narrow side panel. */
+[class*="awsui_pane-header-wrapper-side"] h2[class*="awsui_header-tag"] {
+  font-size: 16px;
+  line-height: 22px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+[class*="awsui_pane-header-wrapper-side"] [class*="awsui_header-tag-and-info"] {
+  min-width: 0;
+}
