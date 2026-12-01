@@ -699,8 +699,14 @@ span:has(> svg > path[d="m8 11 4-6H4l4 6Z"])::before {
   gap: 8px;
 }
 .r53-ttl-input {
-  flex: 1 1 96px;
-  min-width: 96px;
+  flex: 1 1 80px;
+  min-width: 80px;
+}
+/* Compact 1m / 1h / 1d preset buttons, as in the console. */
+.r53-ttl-row > button,
+.r53-ttl-row > span > button {
+  padding-inline: 12px !important;
+  min-width: 0;
 }
 .r53-ttl-input input[type="number"]::-webkit-outer-spin-button,
 .r53-ttl-input input[type="number"]::-webkit-inner-spin-button {
