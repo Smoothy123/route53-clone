@@ -28,8 +28,8 @@ type Errors = Partial<Record<keyof RecordDraft, string>>;
 function TtlField({ draft, onChange, error }: { draft: RecordDraft; onChange: (p: Partial<RecordDraft>) => void; error?: string }) {
   return (
     <FormField label="TTL (seconds)" info={<InfoLink title="TTL (seconds)"><p>The amount of time, in seconds, that you want DNS recursive resolvers to cache information about this record.</p></InfoLink>} constraintText="Recommended values: 60 to 172800 (two days)" errorText={error} stretch>
-      <div style={{ display: "flex", gap: 8 }}>
-        <div style={{ flex: 1 }}>
+      <div className="r53-ttl-row">
+        <div className="r53-ttl-input">
           <Input type="number" inputMode="numeric" value={draft.ttl} onChange={(e) => onChange({ ttl: e.detail.value })} />
         </div>
         <Button formAction="none" onClick={() => onChange({ ttl: "60" })}>1m</Button>

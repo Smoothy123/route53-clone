@@ -690,3 +690,24 @@ span:has(> svg > path[d="m8 11 4-6H4l4 6Z"])::before {
 [class*="awsui_pane-header-wrapper-side"] [class*="awsui_header-tag-and-info"] {
   min-width: 0;
 }
+
+/* TTL input + 1m/1h/1d presets: keep the value readable in the narrow split-panel editor by giving the
+   input a minimum width (presets wrap below if needed) and dropping the browser's number spinners. */
+.r53-ttl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.r53-ttl-input {
+  flex: 1 1 96px;
+  min-width: 96px;
+}
+.r53-ttl-input input[type="number"]::-webkit-outer-spin-button,
+.r53-ttl-input input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.r53-ttl-input input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
