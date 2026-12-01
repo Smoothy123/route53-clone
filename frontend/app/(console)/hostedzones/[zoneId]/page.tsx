@@ -269,28 +269,26 @@ export default function HostedZonePage() {
           </SpaceBetween>
         </Header>
 
-        <Container>
-          <ExpandableSection
-            headerText="Hosted zone details"
-            variant="footer"
-            headerActions={
-              <SpaceBetween direction="horizontal" size="xs">
-                <ButtonDropdown
-                  items={[
-                    { id: "bind", text: "Export as BIND zone file" },
-                    { id: "json", text: "Export as JSON" },
-                  ]}
-                  onItemClick={(e) => exportZone(e.detail.id as "bind" | "json")}
-                >
-                  Export
-                </ButtonDropdown>
-                <Button onClick={() => router.push(`/hostedzones/${zone.id}/edit`)}>Edit hosted zone</Button>
-              </SpaceBetween>
-            }
-          >
-            <ZoneDetailsGrid zone={zone} />
-          </ExpandableSection>
-        </Container>
+        <ExpandableSection
+          headerText="Hosted zone details"
+          variant="container"
+          headerActions={
+            <SpaceBetween direction="horizontal" size="xs">
+              <ButtonDropdown
+                items={[
+                  { id: "bind", text: "Export as BIND zone file" },
+                  { id: "json", text: "Export as JSON" },
+                ]}
+                onItemClick={(e) => exportZone(e.detail.id as "bind" | "json")}
+              >
+                Export
+              </ButtonDropdown>
+              <Button onClick={() => router.push(`/hostedzones/${zone.id}/edit`)}>Edit hosted zone</Button>
+            </SpaceBetween>
+          }
+        >
+          <ZoneDetailsGrid zone={zone} />
+        </ExpandableSection>
 
         <Tabs
           activeTabId={activeTab}

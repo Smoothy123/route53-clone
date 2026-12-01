@@ -21,7 +21,9 @@ export function useHotkeys(map: Record<string, () => void>, enabled = true) {
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || isTyping(e.target)) return;
       if (document.querySelector('[role="dialog"][aria-modal="true"]')) return;
-      const handler = ref.current[e.key];
+      // Some layouts/automation report "?" as Shift + "/".
+      const key = e.key === "/" && e.shiftKey ? "?" : e.key;
+      const handler = ref.current[key];
       if (handler) {
         e.preventDefault();
         handler();
